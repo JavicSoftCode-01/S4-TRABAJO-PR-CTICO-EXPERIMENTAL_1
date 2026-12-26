@@ -26,7 +26,7 @@ Este portal implementa una arquitectura desacoplada para autenticación de usuar
 | **HTML5** | Estándar W3C | Semántico Nativo | Estructura de documentos, agrupación con `<fieldset>` y leyendas `<legend>`, accesibilidad ARIA |
 | **CSS3** | Estándar W3C | Modular (`:root`, Grid, Flexbox) | Sistema de diseño basado en tokens, diseño responsivo y animaciones suaves |
 | **JavaScript** | ECMAScript 2022+ | Vanilla Nativo | Controlador SPA, enrutador Hash/History, motor de validaciones, toasts dinámicos |
-| **Google Fonts** | CDN Web Font | `https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap` | Tipografía moderna, alta legibilidad y jerarquía corporativa |
+| **Google Fonts** | CDN Web Font | `https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap` | Tipografía moderna (`Inter`, `Plus Jakarta Sans` y monoespaciada `JetBrains Mono`), alta legibilidad y jerarquía corporativa |
 | **Font Awesome** | CDN Icon Library | `https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css` | Iconografía contextual en campos de formulario y botones de acción |
 
 ---
@@ -182,6 +182,8 @@ S4-TRABAJO PRÁCTICO EXPERIMENTAL_1/
 
 ## 6. Verificación Automatizada (Las 7 Capas de Ingeniería)
 
+**Prerrequisito:** Node.js (para ejecutar el runner `tests/run_all.js`). El proyecto no requiere `npm install` (sin `package.json`, cero dependencias npm).
+
 Para ejecutar la verificación completa de ingeniería:
 ```bash
 node tests/run_all.js
@@ -247,15 +249,25 @@ RESULTADO FINAL: TODAS LAS 7 CAPAS COMPLETADAS - 100% OK (GREEN)
 
 ## 7. Instrucciones para Ejecución Local
 
+> **Sin dependencias npm:** No existe `package.json` ni paso de `npm install`. Solo se requiere un navegador moderno (y Node.js únicamente para correr `node tests/run_all.js`).
+
 1. Clonar el repositorio:
    ```bash
-   git clone <URL_DEL_REPOSITORIO_GITHUB>
+   git clone https://github.com/JavicSoftCode-01/S4-TRABAJO-PR-CTICO-EXPERIMENTAL_1.git
    ```
 2. Acceder al directorio:
    ```bash
-   cd "S4-TRABAJO PRÁCTICO EXPERIMENTAL_1"
+   cd S4-TRABAJO-PR-CTICO-EXPERIMENTAL_1
    ```
-3. Abrir con Live Server o navegador moderno:
-   - Navegación directa: `http://127.0.0.1:5500/#/login`
+3. Servir el proyecto con un servidor HTTP local (Live Server en VS Code o alternativa por terminal):
+   ```bash
+   # Alternativa con Node.js (sin instalación previa)
+   npx serve .
+
+   # Alternativa con Python 3
+   python -m http.server 8000
+   ```
+   - Navegación directa (Live Server, puerto `5500`): `http://127.0.0.1:5500/#/login`
    - Registro directo: `http://127.0.0.1:5500/#/register`
    - Recuperación directa: `http://127.0.0.1:5500/#/recovery`
+   - *(Ajusta el puerto si usas `npx serve .` o `python -m http.server 8000`.)*
